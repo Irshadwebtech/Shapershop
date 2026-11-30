@@ -1,45 +1,25 @@
 
-const CACHE_NAME = 'shoper-pwa-v6';
-
-const ASSETS = [
-    './',
-    './index.html',
-    './manifest.json'
-];
-
-self.addEventListener('install', event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(ASSETS))
-            .then(() => self.skipWaiting())
-    );
-});
-
-self.addEventListener('activate', event => {
-    event.waitUntil(
-        caches.keys().then(keys =>
-            Promise.all(
-                keys.filter(key =>
-                    key.startsWith('shoper-') &&
-                    key !== CACHE_NAME
-                ).map(key => caches.delete(key))
-            )
-        ).then(() => self.clients.claim())
-    );
-});
-
-self.addEventListener('fetch', event => {
-    if (event.request.method !== 'GET') return;
-
-    event.respondWith(
-        fetch(event.request).catch(() =>
-            caches.match(event.request).then(response =>
-                response || (
-                    event.request.mode === 'navigate'
-                    ? caches.match('./index.html')
-                    : Response.error()
-                )
-            )
-        )
-    );
-});
+{
+  "id": "./",
+  "name": "Shoper Shop Manager",
+  "short_name": "Shoper",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b2a4a",
+  "theme_color": "#0b2a4a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
